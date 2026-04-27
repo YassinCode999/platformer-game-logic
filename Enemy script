@@ -1,0 +1,25 @@
+extends Area2D
+const Speed = 100.0
+var direction = -1 #to left
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+signal player_died
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	position.x += direction * Speed * delta
+
+
+func _on_timer_timeout() -> void:
+	direction *= -1
+	animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
+	
+
+
+func _on_body_entered(body: Node2D) -> void:
+	print("ENTERED:", body.name)
+	if body.name == 'Player':
+		emit_signal('player_died', body)
